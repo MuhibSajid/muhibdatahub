@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Header } from "@/components/layout/header";
@@ -32,7 +34,22 @@ export const metadata: Metadata = {
     siteName: "Muhib Data Hub",
     title: "Lead lists your sales team can use on day one",
     description:
-  "Manually verified lead lists, LinkedIn research, skip tracing and data entry in Excel, CSV or Google Sheets for clients in the USA, UK, Australia, Canada and UAE.",
+      "Manually verified lead lists, LinkedIn research, skip tracing and data entry in Excel, CSV or Google Sheets for clients in the USA, UK, Australia, Canada and UAE.",
+    images: [
+      {
+        url: "/images/hero-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Muhib Data Hub – B2B lead generation and data entry",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Lead lists your sales team can use on day one",
+    description:
+      "Manually verified lead lists, LinkedIn research, skip tracing and data entry for clients in the USA, UK, Australia, Canada and UAE.",
+    images: ["/images/hero-banner.jpg"],
   },
   alternates: { canonical: "/" },
 };
@@ -67,6 +84,8 @@ export default function RootLayout({
           <Footer />
           <WhatsAppButton />
         </ThemeProvider>
+        <Analytics />
+        <GoogleAnalytics gaId="G-RE68MF1HV1" />
       </body>
     </html>
   );
