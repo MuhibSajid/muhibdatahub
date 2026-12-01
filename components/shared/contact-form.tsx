@@ -20,9 +20,9 @@ export function ContactForm() {
       className="flex min-w-0 flex-col gap-5 rounded-lg border border-border bg-card p-7"
     >
       {/* Spam trap: real visitors never see or fill this */}
-      <input
+            <input
         type="text"
-        name="company_website"
+        name="hp_verify_x7"
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"

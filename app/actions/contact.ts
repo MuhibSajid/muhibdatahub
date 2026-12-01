@@ -15,7 +15,7 @@ export async function sendContact(
   formData: FormData,
 ): Promise<ContactState> {
   // Hidden field only bots fill in
-  if (formData.get("company_website")) {
+  if (formData.get("hp_verify_x7")) {
     return { status: "success", message: "Thanks. I will reply within a few hours." };
   }
 
