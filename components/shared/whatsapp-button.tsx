@@ -1,4 +1,7 @@
+"use client";
+
 import { site } from "@/data/site";
+import { trackEvent } from "@/lib/analytics";
 
 const message =
   "Hi Muhib, I found your website and would like to discuss a project.";
@@ -13,6 +16,9 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Chat with Muhib on WhatsApp"
       title="Chat on WhatsApp"
+      onClick={() =>
+        trackEvent("whatsapp_click", { location: "floating_button" })
+      }
       className="fixed bottom-5 right-5 z-40 sm:bottom-7 sm:right-7"
     >
       <span className="absolute inset-0 animate-ping rounded-full bg-[#25d366] opacity-30 motion-reduce:hidden" />
