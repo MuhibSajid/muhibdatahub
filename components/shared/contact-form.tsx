@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -14,13 +15,21 @@ export function ContactForm() {
   const [state, formAction, pending] = useActionState(sendContact, initialState);
   const v = state.values;
 
+  useEffect(() => {
+    if (state.status === "success") {
+      toast.success("Message sent", { description: state.message });
+    } else if (state.status === "error") {
+      toast.error("Could not send message", { description: state.message });
+    }
+  }, [state]);
+
   return (
     <form
       action={formAction}
       className="flex min-w-0 flex-col gap-5 rounded-lg border border-border bg-card p-7"
     >
       {/* Spam trap: real visitors never see or fill this */}
-            <input
+      <input
         type="text"
         name="hp_verify_x7"
         tabIndex={-1}
@@ -90,19 +99,8 @@ export function ContactForm() {
         <Button type="submit" size="lg" disabled={pending}>
           {pending ? "Sending…" : "Send message ↗"}
         </Button>
-
-        <p
-          role="status"
-          aria-live="polite"
-          className={
-            state.status === "success"
-              ? "text-sm font-medium text-success-foreground"
-              : state.status === "error"
-                ? "text-sm font-medium text-destructive"
-                : "text-[12.5px] text-muted-foreground"
-          }
-        >
-          {state.message || "No account or payment details needed."}
+        <p className="text-[12.5px] text-muted-foreground">
+          No account or payment details needed.
         </p>
       </div>
     </form>

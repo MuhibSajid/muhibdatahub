@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/shared/whatsapp-button";
+import { Toaster } from '@/components/ui/sonner'
 import { site } from "@/data/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -47,8 +48,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Lead lists your sales team can use on day one",
-    description:
-      "Manually verified lead lists, LinkedIn research, skip tracing and data entry for clients in the USA, UK, Australia, Canada and UAE.",
+      description:
+    "B2B lead generation, skip tracing for real estate companies, LinkedIn research and data entry in Excel, CSV or Google Sheets. Based in Bangladesh, serving the USA, UK, Australia, Canada and UAE.",
     images: ["/images/hero-banner.jpg"],
   },
   alternates: { canonical: "/" },
@@ -83,9 +84,10 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
           <WhatsAppButton />
-        </ThemeProvider>
-        <Analytics />
+          </ThemeProvider>
+          <Analytics />
         <GoogleAnalytics gaId="G-RE68MF1HV1" />
+         <Toaster position="top-right" richColors closeButton />
       </body>
     </html>
   );

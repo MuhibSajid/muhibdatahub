@@ -6,7 +6,7 @@ export const site = {
   whatsappDisplay: "+880 177 631 4468",
   whatsappHref: "https://wa.me/8801776314468",
   // TODO: নিজের আসল প্রোফাইল লিংক বসান
-  linkedin: "#",
+  linkedin: "https://www.linkedin.com/in/muhib-shajid/",
   facebook: "#",
   twitter: "#",
   portfolio:
